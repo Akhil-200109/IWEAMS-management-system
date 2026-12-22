@@ -1,0 +1,7 @@
+{% extends "dash.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}<h1>Students</h1>
+<form class="filters" method="get" role="search">{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>{% endfor %}<button class="button line" type="submit">Filter</button></form>
+{% if page.object_list %}<div class="table"><table><thead><tr><th>Name</th><th>Roll number</th><th>Department</th><th>Semester</th><th>Events</th><th>Account</th></tr></thead><tbody>
+{% for student in page %}<tr><td><a href="{% url 'student_detail' student.pk %}">{{ student.get_full_name }}</a></td><td>{{ student.roll_no }}</td><td>{{ student.department }}</td><td>{{ student.semester|default:"" }}</td><td>{{ student.event_count }}</td><td>{% if not student.is_active %}Off{% elif student.email_verified %}Active{% else %}Email not confirmed{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">No students match these filters.</p>{% endif %}{% include "partials/pager.html" %}{% endblock %}

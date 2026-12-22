@@ -1,0 +1,10 @@
+{% extends "dash.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}
+<p><a href="{% url back %}">Back</a></p>
+<h1>{{ heading }}</h1>
+<form class="sheet grid-form" method="post" enctype="multipart/form-data">
+  {% csrf_token %}{% include "partials/fields.html" %}
+  <div class="wide"><button class="button" type="submit">{{ button }}</button></div>
+</form>
+{% endblock %}

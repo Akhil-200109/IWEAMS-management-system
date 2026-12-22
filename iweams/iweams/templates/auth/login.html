@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="wrap block narrow">
+  <h1>Log in</h1>
+  <form class="sheet" method="post">{% csrf_token %}{% include "partials/fields.html" %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button" type="submit">Log in</button>
+    <p class="form-links"><a href="{% url 'forgot_password' %}">Forgot password?</a> <a href="{% url 'resend_verification_link' %}">Resend email verification link</a></p></form>
+  <p>New here? <a href="{% url 'signup' %}">Create a student account</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,3 @@
+{% autoescape off %}Someone has failed to log in to {{ account.email }} many times, from address {{ ip }}. Further attempts are blocked for now.
+
+If that was you or a colleague, there's nothing to do. If not, change that account's password and look at the security log in your dashboard.{% endautoescape %}

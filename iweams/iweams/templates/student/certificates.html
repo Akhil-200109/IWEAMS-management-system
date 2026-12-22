@@ -1,0 +1,5 @@
+{% extends "dash.html" %}
+{% block title %}My certificates{% endblock %}
+{% block content %}<div class="head"><h1>My certificates</h1><a class="button" href="{% url 'add_my_certificate' %}">Add certificate</a></div>
+{% if certificates %}{% include "partials/certificate_table.html" %}
+{% else %}<p class="empty">No certificates yet. Ones you earn at college events show here, and you can add ones from elsewhere.</p>{% endif %}{% endblock %}

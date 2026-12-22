@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="wrap block prose">
+  <h1>One place for campus life</h1>
+  <p class="lead">{{ SITE_NAME }} is the event and activity system for {{ COLLEGE_NAME }}.</p>
+  <p>Notices get missed when they're spread across boards, groups and classrooms. Here, every event is listed with its date, venue and seats, and registering takes one click.</p>
+  <h2>For students</h2>
+  <p>See events picked for your department and semester, keep track of what you registered for, and store certificates from college and outside events.</p>
+  <h2>For faculty and admins</h2>
+  <p>Publish and update events, see who's coming, mark attendance and issue certificates.</p>
+  <h2>Certificates anyone can check</h2>
+  <p>Certificates issued here carry a number. <a href="{% url 'verify_lookup' %}">Check a certificate</a> to confirm it's genuine.</p>
+</div>
+{% endblock %}

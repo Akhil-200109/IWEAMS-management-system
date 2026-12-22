@@ -1,0 +1,6 @@
+{% extends "dash.html" %}
+{% block title %}Staff accounts{% endblock %}
+{% block content %}<h1>Staff accounts</h1>
+<div class="table"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Account</th><th>Actions</th></tr></thead><tbody>{% for person in accounts %}<tr><td>{{ person.get_full_name }}</td><td>{{ person.email }}</td><td>{% if person.is_superuser %}Main admin{% else %}{{ person.get_user_type_display }}{% endif %}</td><td>{% if not person.is_active %}Off{% elif person.email_verified %}Active{% else %}Invited{% endif %}</td><td>{% if not person.is_superuser %}<form method="post" action="{% url 'toggle_account' person.pk %}" data-confirm="Turn this account {{ person.is_active|yesno:'off,on' }}?">{% csrf_token %}<button class="link-button" type="submit">Turn {{ person.is_active|yesno:"off,on" }}</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+<h2>Invite someone</h2><p>They get an email with a link to set their own password.</p>
+<form class="sheet grid-form" method="post">{% csrf_token %}{% include "partials/fields.html" %}<div class="wide"><button class="button" type="submit">Send invitation</button></div></form>{% endblock %}

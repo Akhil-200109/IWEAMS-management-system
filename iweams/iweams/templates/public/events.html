@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<div class="wrap block">
+  <h1>Events</h1>
+  <form class="filters" method="get" role="search">
+    {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>{% endfor %}
+    <button class="button" type="submit">Show events</button>
+  </form>
+  {% if page.object_list %}<div class="passes">{% for event in page %}{% include "partials/pass.html" %}{% endfor %}</div>
+  {% else %}<p class="empty">No {{ when }} events match. Try another category or clear the search.</p>{% endif %}
+  {% include "partials/pager.html" %}
+</div>
+{% endblock %}

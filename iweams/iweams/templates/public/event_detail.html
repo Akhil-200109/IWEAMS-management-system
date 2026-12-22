@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<div class="wrap block detail">
+  <article>
+    <p><a href="{% url 'events' %}">All events</a></p>
+    <h1>{{ event.title }}</h1>
+    {% if event.status == "draft" %}<p class="message">This is a draft. Only staff can see it.</p>{% endif %}
+    {% if event.image %}<img class="detail-image" src="{% url 'event_image' event.pk %}" alt="">{% endif %}
+    <div class="prose">{{ event.description|linebreaks }}</div>
+  </article>
+  <aside class="pass big ticket {{ event.category }}">
+    <div class="stub"><span class="day">{{ event.starts_at|date:"j" }}</span><span class="month">{{ event.starts_at|date:"M" }}</span><span class="year">{{ event.starts_at|date:"Y" }}</span></div>
+    <div class="pass-body">
+      <dl class="facts">
+        <dt>Starts</dt><dd>{{ event.starts_at|date:"D j M, g:i A" }}</dd>
+        <dt>Ends</dt><dd>{{ event.ends_at|date:"D j M, g:i A" }}</dd>
+        <dt>Venue</dt><dd>{{ event.venue }}</dd>
+        <dt>Category</dt><dd>{{ event.get_category_display }}</dd>
+        {% if event.capacity and event.period == "Upcoming" %}<dt>Seats</dt><dd>{{ event.seats_left }} of {{ event.capacity }} left</dd>{% endif %}
+        {% if event.link %}<dt>Link</dt><dd><a href="{{ event.link }}" rel="noopener noreferrer nofollow" target="_blank">Event website</a></dd>{% endif %}
+      </dl>
+      {% if registration %}
+        <p class="tag good">You're registered</p>
+        {% if event.period == "Upcoming" %}<form method="post" action="{% url 'cancel_registration' event.pk %}" data-confirm="Cancel your registration for this event?">{% csrf_token %}<button class="button line" type="submit">Cancel registration</button></form>{% endif %}
+      {% elif event.status == "cancelled" %}<p class="tag bad">This event is cancelled</p>
+      {% elif event.is_open %}
+        {% if user.is_authenticated and user.is_student %}<form method="post" action="{% url 'register_event' event.pk %}">{% csrf_token %}<button class="button" type="submit">Register</button></form>
+        {% elif not user.is_authenticated %}<a class="button" href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to register</a>{% endif %}
+      {% elif event.period == "Upcoming" and event.seats_left == 0 %}<p class="tag bad">All seats are taken</p>
+      {% else %}<p class="tag">{% if event.period == "Ongoing" %}Happening now. Registration is closed.{% elif event.period == "Expired" %}This event has ended{% else %}Registration isn't open{% endif %}</p>{% endif %}
+      {% if user.is_authenticated and user.is_manager %}<p class="actions"><a href="{% url 'edit_event' event.pk %}">Edit event</a> <a href="{% url 'attendees' event.pk %}">See attendees</a></p>{% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}

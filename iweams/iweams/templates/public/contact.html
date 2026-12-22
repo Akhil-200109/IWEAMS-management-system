@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<div class="wrap block narrow">
+  <h1>Contact the college</h1>
+  <p>Ask about an event, your account or a certificate.{% if CONTACT_EMAIL %} You can also email <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a>.{% endif %}</p>
+  <form class="sheet" method="post">{% csrf_token %}
+    {% for field in form %}{% if field.name == "website" %}<div class="trap" aria-hidden="true"><label for="{{ field.id_for_label }}">Leave this empty</label>{{ field }}</div>
+    {% else %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<div class="field-error" id="{{ field.auto_id }}_error">{{ field.errors.0 }}</div>{% endif %}</div>{% endif %}{% endfor %}
+    <button class="button" type="submit">Send message</button>
+  </form>
+</div>
+{% endblock %}

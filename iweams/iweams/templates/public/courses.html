@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="wrap block"><h1>Courses</h1>
+{% if courses %}<dl class="rows">{% for course in courses %}<div><dt>{{ course.name }}<small>{{ course.duration }}</small></dt><dd>{{ course.description }}</dd></div>{% endfor %}</dl>
+{% else %}<p class="empty">Course details haven't been added yet.</p>{% endif %}</div>
+{% endblock %}

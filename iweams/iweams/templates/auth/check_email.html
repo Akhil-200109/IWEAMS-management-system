@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Check your email{% endblock %}
+{% block content %}
+<div class="wrap block narrow">
+  <h1>Check your email</h1>
+  {% if sent %}<p>We sent a link to <strong>{{ email }}</strong>. Open it to confirm your address, then log in. It works for 24 hours.</p>{% else %}<p class="message error">Your account was created, but the email didn't send. Try again in a few minutes.</p>{% endif %}
+  <p><a href="{% url 'resend_verification_link' %}">Send a new link</a></p>
+  {% if SHOW_MAILBOX %}<p class="message">You're running IWEAMS on your own computer, so the email is in the <a href="{% url 'mailbox' %}">local mailbox</a>.</p>{% endif %}
+</div>
+{% endblock %}

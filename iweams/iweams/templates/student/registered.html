@@ -1,0 +1,6 @@
+{% extends "dash.html" %}
+{% block title %}My registered events{% endblock %}
+{% block content %}<h1>My registered events</h1>
+{% if registrations %}<div class="table"><table><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Status</th><th>Attended</th></tr></thead><tbody>
+{% for row in registrations %}<tr><td><a href="{{ row.event.get_absolute_url }}">{{ row.event.title }}</a></td><td>{{ row.event.starts_at|date:"j M Y, g:i A" }}</td><td>{{ row.event.venue }}</td><td>{{ row.event.period }}</td><td>{% if row.attended %}Yes{% elif row.event.period == "Expired" %}Not marked{% else %}Not yet{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">You haven't registered for anything yet. <a href="{% url 'student_dashboard' %}">See upcoming events</a></p>{% endif %}{% endblock %}

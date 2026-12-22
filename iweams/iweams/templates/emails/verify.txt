@@ -1,0 +1,7 @@
+{% autoescape off %}Hello {{ user.first_name }},
+
+Confirm your email address to start using {{ SITE_NAME }} at {{ COLLEGE_NAME }}:
+
+{{ link }}
+
+The link works for 24 hours. If you didn't create an account, ignore this email.{% endautoescape %}

@@ -1,0 +1,15 @@
+<article class="pass {{ event.category }}">
+  <div class="stub"><span class="day">{{ event.starts_at|date:"j" }}</span><span class="month">{{ event.starts_at|date:"M" }}</span><span class="year">{{ event.starts_at|date:"Y" }}</span></div>
+  <div class="pass-body">
+    {% if event.image %}<img src="{% url 'event_image' event.pk %}" alt="" loading="lazy">{% endif %}
+    <h3><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></h3>
+    <p>{{ event.starts_at|date:"D, g:i A" }}<br>{{ event.venue }}</p>
+    <p class="pass-foot">{{ event.get_category_display }}
+      {% if event.pk in mine %}<strong class="tag good">Registered</strong>
+      {% elif event.status == "cancelled" %}<strong class="tag bad">Cancelled</strong>
+      {% elif event.period == "Upcoming" and event.seats_left == 0 %}<strong class="tag bad">Full</strong>
+      {% elif event.period == "Upcoming" and event.seats_left %}<span class="tag">{{ event.seats_left }} seat{{ event.seats_left|pluralize }} left</span>
+      {% elif event.period != "Upcoming" %}<span class="tag">{{ event.period }}</span>{% endif %}
+    </p>
+  </div>
+</article>

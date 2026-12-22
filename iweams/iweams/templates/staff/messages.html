@@ -1,0 +1,5 @@
+{% extends "dash.html" %}
+{% block title %}Contact messages{% endblock %}
+{% block content %}<h1>Contact messages</h1>
+{% for item in page %}<section class="sheet"><h2>{{ item.name }}</h2><p>{{ item.email }}, {{ item.created_at|date:"j M Y, g:i A" }}</p>{{ item.message|linebreaks }}<form method="post">{% csrf_token %}<input type="hidden" name="id" value="{{ item.pk }}"><button class="link-button" type="submit">{% if item.handled %}Mark as not handled{% else %}Mark as handled{% endif %}</button></form></section>
+{% empty %}<p class="empty">No messages yet.</p>{% endfor %}{% include "partials/pager.html" %}{% endblock %}

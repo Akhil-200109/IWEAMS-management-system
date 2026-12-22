@@ -1,0 +1,8 @@
+{% extends "dash.html" %}
+{% block title %}Upcoming events{% endblock %}
+{% block content %}
+<h1>Upcoming events</h1>
+{% if recommended %}<h2>Recommended for {{ user.department }}, semester {{ user.semester }}</h2><div class="passes">{% for event in recommended %}{% include "partials/pass.html" %}{% endfor %}</div>{% endif %}
+{% if events %}<h2>{% if recommended %}More events{% else %}All events{% endif %}</h2><div class="passes">{% for event in events %}{% include "partials/pass.html" %}{% endfor %}</div>
+{% elif not recommended %}<p class="empty">No events are planned yet. Check back soon.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Confirm your email{% endblock %}
+{% block content %}
+<div class="wrap block narrow">
+  <h1>Confirm your email</h1>
+  <p>Confirm that <strong>{{ email }}</strong> is your address.</p><form class="sheet" method="post">{% csrf_token %}{% include "partials/fields.html" %}<button class="button" type="submit">Confirm email</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Local mailbox{% endblock %}
+{% block content %}
+<div class="wrap block narrow"><h1>Local mailbox</h1>
+<p>No mail server is set up, so emails are saved here instead of being sent. This page exists only while IWEAMS runs on your own computer.</p>
+{% for email in emails %}<section class="sheet"><h2>{{ email.subject }}</h2><p>To {{ email.to }}</p><div class="mail">{{ email.body|urlize|linebreaksbr }}</div></section>
+{% empty %}<p class="empty">No emails yet. Create an account to see one.</p>{% endfor %}</div>
+{% endblock %}

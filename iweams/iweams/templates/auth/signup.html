@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Create a student account{% endblock %}
+{% block content %}
+<div class="wrap block narrow">
+  <h1>Create a student account</h1>
+  <form class="sheet" method="post">{% csrf_token %}{% include "partials/fields.html" %}
+    <button class="button" type="submit">Create account</button></form>
+  <p>Already have one? <a href="{% url 'login' %}">Log in</a></p>
+</div>
+{% endblock %}

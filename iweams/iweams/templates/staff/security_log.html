@@ -1,0 +1,6 @@
+{% extends "dash.html" %}
+{% block title %}Security log{% endblock %}
+{% block content %}<h1>Security log</h1><p>Records are kept for 90 days.</p>
+<form class="filters" method="get"><div class="field"><label for="kind">Type</label><select id="kind" name="kind"><option value="">Everything</option>{% for value, label in kinds %}<option value="{{ value }}"{% if value == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><button class="button line" type="submit">Filter</button></form>
+{% if page.object_list %}<div class="table"><table><thead><tr><th>When</th><th>What</th><th>Account</th><th>Address</th><th>Detail</th></tr></thead><tbody>{% for item in page %}<tr><td>{{ item.created_at|date:"j M Y, g:i A" }}</td><td>{{ item.get_kind_display }}</td><td>{{ item.user.email|default:"" }}</td><td>{{ item.ip }}</td><td>{{ item.detail }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">Nothing recorded yet.</p>{% endif %}{% include "partials/pager.html" %}{% endblock %}

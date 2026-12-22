@@ -1,0 +1,11 @@
+.env
+.venv/
+db.sqlite3*
+private_uploads/
+sent_emails/
+staticfiles/
+demo-logins.txt
+__pycache__/
+*.pyc
+test-db.sqlite3*
+.ruff_cache/

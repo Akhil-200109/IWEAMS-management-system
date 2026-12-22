@@ -1,0 +1,5 @@
+{% autoescape off %}Hello,
+
+{{ event.title }}, planned for {{ event.starts_at|date:"l j F Y, g:i A" }}, has been cancelled.
+
+You don't need to do anything.{% endautoescape %}

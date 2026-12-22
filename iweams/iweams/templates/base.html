@@ -1,0 +1,48 @@
+{% load static ems %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Campus events{% endblock %} | {{ SITE_NAME }}</title>
+  <meta name="description" content="Events, registrations and certificates at {{ COLLEGE_NAME }}.">
+  <link rel="icon" href="{% static 'img/icon.svg' %}" type="image/svg+xml">
+  <link rel="preload" href="{% static 'fonts/anek-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <script src="{% static 'js/site.js' %}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+{% block layout %}
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="{% url 'home' %}">{{ COLLEGE_NAME }}</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="{% url 'home' %}"{% here 'home' %}>Home</a>
+      <a href="{% url 'about' %}"{% here 'about' %}>About</a>
+      <a href="{% url 'courses' %}"{% here 'courses' %}>Courses</a>
+      <a href="{% url 'trainers' %}"{% here 'trainers' %}>Trainers</a>
+      <a href="{% url 'events' %}"{% here 'events' 'event_detail' %}>Events</a>
+      <a href="{% url 'contact' %}"{% here 'contact' %}>Contact</a>
+      {% if user.is_authenticated %}<a class="button" href="{% url 'dashboard' %}">Dashboard</a>
+      {% else %}<a class="button" href="{% url 'login' %}">Log in</a>{% endif %}
+    </nav>
+  </div>
+</header>
+<main id="main">
+  {% include "partials/messages.html" %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p><strong>{{ SITE_NAME }}</strong><br>Institution-Wide Engagement and Activity Management System</p>
+    <nav aria-label="Footer">
+      <a href="{% url 'verify_lookup' %}">Check a certificate</a>
+      <a href="{% url 'contact' %}">Contact the college</a>
+      {% if SHOW_MAILBOX %}<a href="{% url 'mailbox' %}">Local mailbox</a>{% endif %}
+    </nav>
+  </div>
+</footer>
+{% endblock %}
+</body>
+</html>

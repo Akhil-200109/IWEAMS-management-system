@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ COLLEGE_NAME }} events{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-row">
+    <div>
+      <h1>Learning today, leading tomorrow</h1>
+      <p class="lead">Find what's on at {{ COLLEGE_NAME }}, register in a click and keep every certificate you earn in one place.</p>
+      <p class="actions"><a class="button gold" href="{% url 'events' %}">See all events</a>{% if not user.is_authenticated %} <a class="button line" href="{% url 'signup' %}">Create an account</a>{% endif %}</p>
+    </div>
+    {% if next_event %}
+    <article class="pass big {{ next_event.category }}">
+      <div class="stub"><span class="day">{{ next_event.starts_at|date:"j" }}</span><span class="month">{{ next_event.starts_at|date:"M" }}</span><span class="year">{{ next_event.starts_at|date:"Y" }}</span></div>
+      <div class="pass-body">
+        <p>Next event</p>
+        <h2><a href="{{ next_event.get_absolute_url }}">{{ next_event.title }}</a></h2>
+        <p>{{ next_event.starts_at|date:"l, g:i A" }}<br>{{ next_event.venue }}</p>
+        {% if next_event.is_open %}<p><a class="button" href="{{ next_event.get_absolute_url }}">View and register</a></p>{% endif %}
+      </div>
+    </article>
+    {% endif %}
+  </div>
+</section>
+<section class="wrap block">
+  <h2>Coming up</h2>
+  {% if events %}<div class="passes">{% for event in events %}{% include "partials/pass.html" %}{% endfor %}</div>
+  {% elif not next_event %}<p class="empty">No events are planned yet. New ones will show here as soon as they're published.</p>
+  {% else %}<p class="empty">Nothing else is planned yet.</p>{% endif %}
+</section>
+<section class="band">
+  <div class="wrap block split">
+    <h2>From sign-up to certificate</h2>
+    <ol class="steps">
+      <li><strong>Create your account</strong> with your email and university roll number.</li>
+      <li><strong>Register for an event.</strong> A confirmation goes to your email.</li>
+      <li><strong>Take part.</strong> The organiser marks who attended.</li>
+      <li><strong>Download your certificate</strong> and add ones you earn elsewhere.</li>
+    </ol>
+  </div>
+</section>
+{% endblock %}

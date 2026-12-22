@@ -1,0 +1,8 @@
+{% extends "dash.html" %}
+{% block title %}{{ student.get_full_name }}{% endblock %}
+{% block content %}<p><a href="{% url 'students' %}">Back</a></p>
+<div class="head"><h1>{% include "partials/avatar.html" with person=student %} {{ student.get_full_name }}</h1><a class="button" href="{% url 'add_certificate' %}?roll_no={{ student.roll_no|urlencode }}">Add certificate</a></div>
+<dl class="facts sheet"><dt>Roll number</dt><dd>{{ student.roll_no }}</dd><dt>Email</dt><dd>{{ student.email }}{% if not student.email_verified %} (not confirmed){% endif %}</dd><dt>Phone</dt><dd>{{ student.phone_number|default:"Not given" }}</dd><dt>Department</dt><dd>{{ student.get_department_display }}</dd><dt>Semester</dt><dd>{{ student.semester }}</dd><dt>Account</dt><dd>{% if student.is_active %}Active{% else %}Off{% endif %}</dd></dl>
+{% if user.is_superuser %}<form method="post" action="{% url 'toggle_account' student.pk %}" data-confirm="Turn this account {{ student.is_active|yesno:'off,on' }}?">{% csrf_token %}<button class="button line" type="submit">Turn account {{ student.is_active|yesno:"off,on" }}</button></form>{% endif %}
+<h2>Events</h2>{% if registrations %}<div class="table"><table><thead><tr><th>Event</th><th>Date</th><th>Attended</th></tr></thead><tbody>{% for row in registrations %}<tr><td><a href="{% url 'attendees' row.event.pk %}">{{ row.event.title }}</a></td><td>{{ row.event.starts_at|date:"j M Y" }}</td><td>{{ row.attended|yesno:"Yes,No" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="empty">No registrations yet.</p>{% endif %}
+<h2>Certificates</h2>{% if certificates %}{% include "partials/certificate_table.html" %}{% else %}<p class="empty">No certificates yet.</p>{% endif %}{% endblock %}

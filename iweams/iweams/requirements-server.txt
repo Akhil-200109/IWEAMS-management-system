@@ -1,0 +1,4 @@
+# Only for hosts that need their own web server or PostgreSQL (not PythonAnywhere).
+-r requirements.txt
+gunicorn==27.0.1
+psycopg[binary]==3.3.10

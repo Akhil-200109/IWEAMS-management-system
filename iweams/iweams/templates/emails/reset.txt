@@ -1,0 +1,7 @@
+{% autoescape off %}Hello {{ user.first_name }},
+
+Set a new password for your {{ SITE_NAME }} account:
+
+{{ link }}
+
+The link works for 1 hour. If you didn't ask for this, ignore this email and your password stays the same.{% endautoescape %}

@@ -1,0 +1,4 @@
+{% extends "dash.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block content %}<h1>{{ heading }}</h1>
+{% if events %}<div class="passes">{% for event in events %}{% include "partials/pass.html" %}{% endfor %}</div>{% else %}<p class="empty">{{ empty }}</p>{% endif %}{% endblock %}

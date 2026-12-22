@@ -1,0 +1,5 @@
+{% extends "dash.html" %}
+{% block title %}Certificates{% endblock %}
+{% block content %}<div class="head"><h1>Certificates</h1><a class="button" href="{% url 'add_certificate' %}">Add certificate</a></div>
+<form class="filters" method="get" role="search"><div class="field"><label for="q">Title, name or roll number</label><input id="q" name="q" value="{{ q }}" maxlength="100"></div><button class="button line" type="submit">Search</button></form>
+{% if page.object_list %}{% include "partials/certificate_table.html" with certificates=page show_student=True %}{% else %}<p class="empty">No certificates found.</p>{% endif %}{% include "partials/pager.html" %}{% endblock %}

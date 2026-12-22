@@ -1,0 +1,8 @@
+{% extends "dash.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}<div class="head"><h1>Events</h1><a class="button" href="{% url 'new_event' %}">Create event</a></div>
+<form class="filters" method="get" role="search"><div class="field"><label for="q">Event title</label><input id="q" name="q" value="{{ q }}" maxlength="100"></div><button class="button line" type="submit">Search</button></form>
+{% if page.object_list %}<div class="table"><table><thead><tr><th>Title</th><th>Date</th><th>Registered</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for event in page %}<tr><td><a href="{{ event.get_absolute_url }}">{{ event.title }}</a></td><td>{{ event.starts_at|date:"j M Y, g:i A" }}</td><td>{{ event.seats_taken }}{% if event.capacity %} of {{ event.capacity }}{% endif %}</td><td>{% if event.status == "draft" %}Draft{% else %}{{ event.period }}{% endif %}</td>
+<td class="row-actions"><a href="{% url 'edit_event' event.pk %}">Edit</a><a href="{% url 'attendees' event.pk %}">Attendees</a><form method="post" action="{% url 'delete_event' event.pk %}" data-confirm="Delete this event? This can't be undone.">{% csrf_token %}<button class="link-button" type="submit">Delete</button></form></td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">{% if q %}No events match that title.{% else %}No events yet. Create the first one.{% endif %}</p>{% endif %}{% include "partials/pager.html" %}{% endblock %}

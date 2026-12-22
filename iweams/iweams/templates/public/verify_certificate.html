@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Check a certificate{% endblock %}
+{% block content %}
+<div class="wrap block narrow">
+  <h1>Check a certificate</h1>
+  {% if certificate %}<div class="message success"><p><strong>This certificate is genuine.</strong></p></div>
+  <dl class="facts sheet"><dt>Awarded to</dt><dd>{{ certificate.recipient_name }}</dd><dt>Event</dt><dd>{{ certificate.title }}</dd>{% if certificate.awarded_on %}<dt>Date</dt><dd>{{ certificate.awarded_on|date:"j F Y" }}</dd>{% endif %}<dt>Number</dt><dd>{{ certificate.code }}</dd></dl>
+  {% elif code %}<p class="message error">No certificate has this number. Check it against the bottom of the certificate.</p>{% endif %}
+  <form class="sheet" method="get" action="{% url 'verify_lookup' %}"><div class="field"><label for="code">Certificate number</label><input id="code" name="code" maxlength="16" required autocomplete="off"></div><button class="button" type="submit">Check certificate</button></form>
+</div>
+{% endblock %}

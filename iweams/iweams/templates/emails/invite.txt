@@ -1,0 +1,7 @@
+{% autoescape off %}Hello {{ user.first_name }},
+
+You've been given a staff account on {{ SITE_NAME }} at {{ COLLEGE_NAME }}. Set your password here:
+
+{{ link }}
+
+The link works for 1 hour. After that, use "Forgot password?" on the login page to get a new one.{% endautoescape %}

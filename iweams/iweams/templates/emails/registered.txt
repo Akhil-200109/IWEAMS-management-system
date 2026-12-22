@@ -1,0 +1,8 @@
+{% autoescape off %}Hello {{ user.first_name }},
+
+You're registered for {{ event.title }}.
+
+When: {{ event.starts_at|date:"l j F Y, g:i A" }}
+Where: {{ event.venue }}
+
+See the event or cancel your place: {{ link }}{% endautoescape %}

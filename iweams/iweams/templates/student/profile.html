@@ -1,0 +1,5 @@
+{% extends "dash.html" %}
+{% block title %}My profile{% endblock %}
+{% block content %}<h1>My profile</h1>
+<p>Email: <strong>{{ user.email }}</strong>{% if user.roll_no %}<br>University roll number: <strong>{{ user.roll_no }}</strong>{% endif %}<br>To change these, contact the college office.</p>
+<form class="sheet grid-form" method="post" enctype="multipart/form-data">{% csrf_token %}{% include "partials/fields.html" %}<div class="wide"><button class="button" type="submit">Save profile</button></div></form>{% endblock %}

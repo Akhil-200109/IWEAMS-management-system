@@ -1,0 +1,7 @@
+{% extends "dash.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}<div class="head"><h1>Overview</h1><a class="button" href="{% url 'new_event' %}">Create event</a></div>
+<dl class="counts"><div><dt>Active students</dt><dd>{{ students }}</dd></div><div><dt>Upcoming events</dt><dd>{{ upcoming }}</dd></div><div><dt>Registrations for them</dt><dd>{{ registrations }}</dd></div><div><dt>Certificates</dt><dd>{{ certificates }}</dd></div></dl>
+<h2>Next events</h2>
+{% if next_events %}<div class="table"><table><thead><tr><th>Event</th><th>Date</th><th>Venue</th><th>Registered</th></tr></thead><tbody>{% for event in next_events %}<tr><td><a href="{% url 'attendees' event.pk %}">{{ event.title }}</a></td><td>{{ event.starts_at|date:"j M Y, g:i A" }}</td><td>{{ event.venue }}</td><td>{{ event.seats_taken }}{% if event.capacity %} of {{ event.capacity }}{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}<p class="empty">No upcoming events. Create one to open registration.</p>{% endif %}{% endblock %}

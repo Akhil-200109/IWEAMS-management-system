@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Resend verification link{% endblock %}
+{% block content %}
+<div class="wrap block narrow">
+  <h1>Resend verification link</h1>
+  <form class="sheet" method="post">{% csrf_token %}{% include "partials/fields.html" %}<button class="button" type="submit">Send link</button></form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load ems %}
+{% block body_class %}dash{% endblock %}
+{% block layout %}
+<header class="side">
+  <div class="side-head">
+    <a class="brand" href="{% url 'home' %}">{{ COLLEGE_NAME }}</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+  <nav id="menu" class="menu" aria-label="Dashboard">
+    {% if user.is_student %}
+    <a href="{% url 'student_dashboard' %}"{% here 'student_dashboard' %}>Upcoming events</a>
+    <a href="{% url 'ongoing_events' %}"{% here 'ongoing_events' %}>Ongoing events</a>
+    <a href="{% url 'expired_events' %}"{% here 'expired_events' %}>Expired events</a>
+    <a href="{% url 'registered_events' %}"{% here 'registered_events' %}>My registered events</a>
+    <a href="{% url 'my_certificates' %}"{% here 'my_certificates' 'add_my_certificate' %}>My certificates</a>
+    {% else %}
+    <a href="{% url 'overview' %}"{% here 'overview' %}>Overview</a>
+    <a href="{% url 'event_list' %}"{% here 'event_list' 'new_event' 'edit_event' 'attendees' %}>Events</a>
+    <a href="{% url 'students' %}"{% here 'students' 'student_detail' %}>Students</a>
+    <a href="{% url 'certificate_list' %}"{% here 'certificate_list' 'add_certificate' %}>Certificates</a>
+    {% if user.is_superuser %}
+    <a href="{% url 'staff_accounts' %}"{% here 'staff_accounts' %}>Staff accounts</a>
+    <a href="{% url 'contact_messages' %}"{% here 'contact_messages' %}>Contact messages</a>
+    <a href="{% url 'security_log' %}"{% here 'security_log' %}>Security log</a>
+    <a href="{% url 'admin:index' %}">Courses and trainers</a>
+    {% endif %}{% endif %}
+    <span class="menu-gap"></span>
+    <a href="{% url 'profile' %}"{% here 'profile' %}>My profile</a>
+    <a href="{% url 'change_password' %}"{% here 'change_password' %}>Change password</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Log out</button></form>
+  </nav>
+</header>
+<main id="main" class="dash-main">
+  <div class="who">
+    {% include "partials/avatar.html" with person=user %}
+    <span>{{ user.get_full_name }}<small>{{ user.get_user_type_display }}{% if user.roll_no %}, {{ user.roll_no }}{% endif %}</small></span>
+  </div>
+  {% include "partials/messages.html" %}
+  {% block content %}{% endblock %}
+</main>
+{% endblock %}
